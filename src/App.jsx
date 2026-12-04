@@ -1,37 +1,27 @@
-import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css';
 import Header from './views/Header';
 import Menu from './views/Menu';
-import ScrollButton from './components/ScrollButton';
-import Empresa from './views/Empresa';
-
 import Home from './views/Home';
+import Empresa from './views/Empresa';
 import Areas from './views/Areas';
 import Servicios from './views/Servicios';
 import Contacto from './views/Contacto';
 import Footer from './views/Footer';
-import { motion } from 'framer-motion';
+import ScrollButton from './components/ScrollButton';
 
 function App() {
-
-
   return (
-
-    <div className="container">
+    <div className="app-shell">
       <Header />
       <Menu />
-      <motion.div className="card bg-gradient"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 1, type: 'spring' }}
-
-      >
-      <Home />
+      <main>
+        <Home />
         <Empresa />
         <Areas />
         <Servicios />
         <Contacto />
-      </motion.div>
+      </main>
       <Footer />
       <ScrollButton />
     </div>

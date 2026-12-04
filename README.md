@@ -1,35 +1,52 @@
-# Página Web Legal de Chicago y Asociados
+# Página Web Legal — Chicago y Macfarlane Asesorías (chymc.cl)
 
-Este proyecto es una página web legal construida utilizando React y Vite. Proporciona información sobre los servicios legales ofrecidos por Chicago y Asociados, una consultora de asesoría legal de abogados. La página web incluye secciones como "Nuestra Empresa", "Áreas de Especialización", "Servicios Adicionales" y "Contacto".
+Este proyecto es el sitio web corporativo de **Chicago y Macfarlane Asesorías** (`chymc.cl`), construido con React, Vite, Bootstrap 5, Framer Motion y Lucide Icons.
 
 ## Tecnologías Utilizadas
 
-- React: Una biblioteca de JavaScript para construir interfaces de usuario.
-- Vite: Un entorno de desarrollo rápido para aplicaciones web con React.
-- Bootstrap: Un marco de diseño para desarrollar aplicaciones web con CSS y componentes preestablecidos.
-- Framer Motion: Una biblioteca de animaciones para React.
+- **React 18** + **Vite**
+- **pnpm** para gestión de paquetes
+- **Bootstrap 5** + CSS personalizado (paleta ejecutiva navy & dorado)
+- **Framer Motion** y **Lucide React**
+- **Docker + Nginx** para despliegue en servidor
 
-## Estructura del Proyecto
+## Desarrollo Local (pnpm)
 
-El proyecto se organiza en múltiples vistas y componentes:
+1. Instala dependencias:
+   ```bash
+   pnpm install
+   ```
+2. Inicia el servidor de desarrollo:
+   ```bash
+   pnpm dev
+   ```
+3. Verifica lint y build de producción:
+   ```bash
+   pnpm lint
+   pnpm build
+   ```
 
-- `Header`: La cabecera de la página.
-- `Menu`: El menú de navegación.
-- `Empresa`: Información sobre la empresa.
-- `Home`: La página de inicio con información principal.
-- `Areas`: Información sobre las áreas de especialización.
-- `Servicios`: Detalles sobre los servicios legales adicionales.
-- `Contacto`: Información de contacto.
-- `Footer`: El pie de página.
+## Despliegue en Servidor con Docker Compose
 
-## Inicio Rápido
+El servicio expone la aplicación en el puerto **3023** por defecto (configurable mediante la variable `PORT`):
 
-1. Clona este repositorio a tu máquina local.
-2. Asegúrate de tener Node.js y npm instalados.
-3. Ejecuta `npm install` para instalar las dependencias del proyecto.
-4. Ejecuta `npm start` para iniciar el servidor de desarrollo.
-5. Abre tu navegador y visita `http://localhost:4173/chicagoasesorias/` para ver la página web.
+```bash
+docker compose up -d --build
+```
+
+Luego accede en `http://localhost:3023` (o `http://<ip-del-servidor>:3023`).
+
+Para detener el servicio:
+
+```bash
+docker compose down
+```
 
 ## Despliegue en GitHub Pages
 
-Puedes utilizar la herramienta `gh-pages` para implementar este proyecto en GitHub Pages. Consulta las instrucciones en el archivo README para más detalles.
+Si deseas publicar bajo un subdirectorio como `/chicagoasesorias/`:
+
+```bash
+VITE_BASE_PATH=/chicagoasesorias/ pnpm build
+pnpm deploy
+```

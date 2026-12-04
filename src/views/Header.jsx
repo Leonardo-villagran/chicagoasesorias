@@ -1,28 +1,32 @@
-import { motion } from 'framer-motion';
+import { Mail, Phone, ExternalLink } from 'lucide-react';
+
 export default function Header() {
-
-    const logo = './images/logo.png';
-    const logoTexto = './images/logo_texto.png';
-
-    return (
-        <motion.div className="header-banner row"
-            initial={{ y: -250, opacity:0}}
-            animate={{ y: 0,    opacity:1}}
-            transition={{ duration: 0.5, type: 'tween'}}
-        >
-            <motion.div className="logo-container col-12 col-md-4 d-flex "
-                initial={{ }}
-                animate={{ }}
-            >
-                <div className="logo-left">
-                    <img src={logo} alt="Logo Izquierdo" />
-                </div>
-            </motion.div>
-            <div className="logo-text-container col-12 col-md-8 d-flex ">
-                <img src={logoTexto} alt="Logo Derecho" />
-            </div>
-    
-        </motion.div>
-    );
+  return (
+    <div className="top-utility-bar d-none d-md-block">
+      <div className="container d-flex justify-content-between align-items-center">
+        <div className="d-flex align-items-center gap-4">
+          <a className="top-utility-link" href="tel:+56992265309">
+            <Phone size={13} className="text-warning" />
+            <span>+56 9 9226 5309</span>
+          </a>
+          <a className="top-utility-link" href="mailto:pilarchicago@chymc.cl">
+            <Mail size={13} className="text-warning" />
+            <span>pilarchicago@chymc.cl</span>
+          </a>
+        </div>
+        <div className="d-flex align-items-center gap-3">
+          <span>Derecho Regulatorio Farmacéutico · Chile</span>
+          <a
+            className="top-utility-link"
+            href="https://mail.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Acceso Correo</span>
+            <ExternalLink size={12} />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
 }
-
