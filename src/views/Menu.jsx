@@ -49,7 +49,7 @@ export default function Menu() {
             ))}
             <a
               className="nav-item-link"
-              href="https://mail.google.com"
+              href="https://mail.zoho.com"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -88,7 +88,7 @@ export default function Menu() {
             ))}
             <a
               className="nav-item-link"
-              href="https://mail.google.com"
+              href="https://mail.zoho.com"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleNavClick}

@@ -18,7 +18,7 @@ export default function Header() {
           <span>Derecho Regulatorio Farmacéutico · Chile</span>
           <a
             className="top-utility-link"
-            href="https://mail.google.com"
+            href="https://mail.zoho.com"
             target="_blank"
             rel="noopener noreferrer"
           >
